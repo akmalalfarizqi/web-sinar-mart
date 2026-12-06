@@ -6,6 +6,7 @@
     <title>Masuk | Sinar Mart</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+<link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-sinar-mart-black.png.png') }}">
 <body class="bg-neutral-50 text-neutral-900 min-h-screen flex items-center justify-center p-4">
     <div class="bg-white border border-neutral-200 rounded-lg p-8 max-w-sm w-full">
         <div class="text-center mb-6">
@@ -15,7 +16,7 @@
         </div>
 
         @error('login')
-            <div class="mb-4 border border-black bg-neutral-100 px-3 py-2 text-xs text-black">
+            <div class="mb-4 rounded-md bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
                 {{ $message }}
             </div>
         @enderror

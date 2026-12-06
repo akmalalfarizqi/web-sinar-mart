@@ -134,8 +134,12 @@ class KasirController extends Controller
         $tglStr = $waktu->format('Ymd');
 
         $trxId = DB::transaction(function () use ($shift, $waktu, $tglStr, $subtotal, $diskon, $total, $metode, $nominalBayar, $kembalian, $keranjang, $request) {
-            $urutan = Transaksi::whereDate('waktu', $waktu->toDateString())->count() + 1;
-            $noTrx = 'TRX-' . $tglStr . '-' . str_pad($urutan, 4, '0', STR_PAD_LEFT);
+            $prefix = 'TRX-' . $tglStr . '-';
+            $lastNo = Transaksi::where('no_transaksi', 'like', $prefix . '%')
+                ->orderByDesc('no_transaksi')
+                ->value('no_transaksi');
+            $urutan = $lastNo ? ((int) substr($lastNo, -4)) + 1 : 1;
+            $noTrx = $prefix . str_pad($urutan, 4, '0', STR_PAD_LEFT);
             $kunci = $request->filled('referensi') ? $request->referensi : 'WEB-' . $noTrx . '-' . uniqid();
 
             $trx = Transaksi::create([
@@ -262,8 +266,12 @@ class KasirController extends Controller
             return back()->withErrors(['no_transaksi' => 'Retur ditolak: batas pengajuan retur maksimal 2 hari setelah pembelian.'])->withInput();
         }
 
-        $urutan = Retur::count() + 1;
-        $noRetur = 'RTR-' . date('Ymd') . '-' . str_pad($urutan, 4, '0', STR_PAD_LEFT);
+        $prefixRetur = 'RTR-' . date('Ymd') . '-';
+        $lastNoRetur = Retur::where('no_retur', 'like', $prefixRetur . '%')
+            ->orderByDesc('no_retur')
+            ->value('no_retur');
+        $urutan = $lastNoRetur ? ((int) substr($lastNoRetur, -4)) + 1 : 1;
+        $noRetur = $prefixRetur . str_pad($urutan, 4, '0', STR_PAD_LEFT);
 
         Retur::create([
             'no_retur' => $noRetur,

@@ -6,6 +6,7 @@
     <title>@yield('title', 'Sinar Mart')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+<link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-sinar-mart-black.png') }}">
 <body class="bg-white text-neutral-900 min-h-screen flex flex-col md:flex-row">
     <header class="md:hidden bg-neutral-950 text-white flex items-center justify-between px-4 py-3 border-b border-neutral-800">
         <img src="{{ asset('assets/img/sinar-mart-white.png') }}" alt="Sinar Mart" class="h-12 object-contain">

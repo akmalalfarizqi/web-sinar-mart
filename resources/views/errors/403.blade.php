@@ -6,6 +6,7 @@
     <title>403 - Akses Ditolak</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+<link rel="icon" type="image/png" href="{{ asset('assets/img/favicon-sinar-mart-black.png') }}">
 <body class="bg-neutral-50 text-neutral-900 min-h-screen flex items-center justify-center p-4">
     <div class="bg-white border border-neutral-200 rounded-lg p-8 max-w-md w-full text-center">
         <p class="text-xs font-medium uppercase tracking-widest text-neutral-500">Kode 403</p>

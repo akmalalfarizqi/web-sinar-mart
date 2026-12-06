@@ -16,7 +16,7 @@
                 <p class="text-xl font-semibold text-black mt-1">Rp{{ number_format($penjualanHariIni, 0, ',', '.') }}</p>
             </div>
             <div class="p-2 rounded-md bg-neutral-100 text-black shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg xmlns="http://w3.org" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             </div>
@@ -34,7 +34,7 @@
                 <p class="text-xl font-semibold text-black mt-1">{{ $jumlahTransaksi }} <span class="text-xs font-normal text-neutral-500">Struk</span></p>
             </div>
             <div class="p-2 rounded-md bg-neutral-100 text-black shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg xmlns="http://w3.org" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
             </div>
@@ -51,8 +51,8 @@
                 <p class="text-xs font-medium text-neutral-500">Laba Kotor Hari Ini</p>
                 <p class="text-xl font-semibold text-black mt-1">Rp{{ number_format($labaKotor, 0, ',', '.') }}</p>
             </div>
-            <div class="p-2 rounded-md bg-emerald-600 text-white shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="p-2 rounded-md bg-neutral-100 text-emerald-600 shrink-0">
+                <svg xmlns="http://w3.org" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                 </svg>
             </div>
@@ -69,8 +69,8 @@
                 <p class="text-xs font-medium text-neutral-500">Menunggu Verifikasi</p>
                 <p class="text-xl font-semibold text-black mt-1">{{ $menungguVerifikasi }} <span class="text-xs font-normal text-neutral-500">Faktur</span></p>
             </div>
-            <div class="p-2 rounded-md {{ $menungguVerifikasi > 0 ? 'bg-amber-400 text-black' : 'bg-neutral-100 text-black' }} shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <div class="p-2 rounded-md bg-neutral-100 {{ $menungguVerifikasi > 0 ? 'text-amber-500' : 'text-black' }} shrink-0">
+                <svg xmlns="http://w3.org" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 </svg>
             </div>

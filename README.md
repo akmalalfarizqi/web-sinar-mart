@@ -93,4 +93,4 @@ Pengujian manual dilakukan terhadap **31 skenario uji** yang tercatat pada `LKPD
 ---
 
 ### Pengembang
-Proyek ini dikerjakan oleh **Akmal Alfarizqi** (XI RPL — SMK Bina Informatika) sebagai proyek Sumatif Akhir Semester (SAS) Pemrograman Web 2.
+Proyek ini dikerjakan oleh **Akmal Alfarizqi**

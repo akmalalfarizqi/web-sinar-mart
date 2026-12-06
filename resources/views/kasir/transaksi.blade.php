@@ -27,18 +27,30 @@
 @else
     <form method="POST" action="{{ route('kasir.transaksi.tambah') }}" class="border border-neutral-200 rounded-lg p-4 mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
         @csrf
+        <div class="w-full sm:w-52">
+            <label for="cari_barang" class="block text-xs font-medium text-neutral-700 mb-1">Cari Barang</label>
+            <input
+                type="text"
+                id="cari_barang"
+                oninput="filterBarang()"
+                placeholder="Ketik kode / nama..."
+                class="w-full border border-neutral-300 rounded-md px-3 py-2 text-sm text-black focus:outline-none focus:border-black"
+            >
+        </div>
         <div class="flex-1">
-            <label class="block text-xs font-medium text-neutral-700 mb-1">Pilih / Cari Barang</label>
-            <select name="kode_barang" required class="w-full border border-neutral-300 rounded-md px-3 py-2 text-sm text-black bg-white focus:outline-none focus:border-black">
+            <label for="kode_barang" class="block text-xs font-medium text-neutral-700 mb-1">Pilih Barang</label>
+            <select name="kode_barang" id="kode_barang" required class="w-full border border-neutral-300 rounded-md px-3 py-2 text-sm text-black bg-white focus:outline-none focus:border-black">
                 <option value="">-- Pilih Barang --</option>
                 @foreach($barang as $b)
-                    <option value="{{ $b->kode }}">{{ $b->kode }} - {{ $b->nama }} (Rp{{ number_format($b->harga_jual, 0, ',', '.') }} | Stok: {{ $b->stok }})</option>
+                    <option value="{{ $b->kode }}" data-cari="{{ strtolower($b->kode . ' ' . $b->nama) }}">
+                        {{ $b->kode }} - {{ $b->nama }} (Rp{{ number_format($b->harga_jual, 0, ',', '.') }} | Stok: {{ $b->stok }})
+                    </option>
                 @endforeach
             </select>
         </div>
         <div class="w-full sm:w-28">
-            <label class="block text-xs font-medium text-neutral-700 mb-1">Jumlah</label>
-            <input type="number" name="qty" min="1" value="1" required class="w-full border border-neutral-300 rounded-md px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
+            <label for="qty" class="block text-xs font-medium text-neutral-700 mb-1">Jumlah</label>
+            <input type="number" id="qty" name="qty" min="1" value="1" required class="w-full border border-neutral-300 rounded-md px-3 py-2 text-sm text-black focus:outline-none focus:border-black">
         </div>
         <button type="submit" class="bg-black text-white rounded-md px-5 py-2.5 text-xs font-medium hover:bg-neutral-800 transition-colors cursor-pointer">
             + Tambah
@@ -137,6 +149,23 @@
     </div>
 
     <script>
+        function filterBarang() {
+            const kata = document.getElementById('cari_barang').value.trim().toLowerCase();
+            const select = document.getElementById('kode_barang');
+            let firstMatch = '';
+
+            for (const opt of select.options) {
+                if (!opt.value) continue;
+                const teks = opt.getAttribute('data-cari') || '';
+                const cocok = kata === '' || teks.includes(kata);
+                opt.hidden = !cocok;
+                if (cocok && firstMatch === '') {
+                    firstMatch = opt.value;
+                }
+            }
+            select.value = kata !== '' ? firstMatch : '';
+        }
+
         function toggleMetode() {
             const metode = document.getElementById('metode_bayar').value;
             document.getElementById('wrap_tunai').classList.toggle('hidden', metode !== 'tunai');
