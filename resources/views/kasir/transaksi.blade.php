@@ -20,7 +20,7 @@
 </div>
 
 @if(!$shift)
-    <div class="border border-amber-400 rounded-lg p-6 bg-amber-50 text-sm text-black">
+    <div class="rounded-lg p-6 bg-amber-50 text-sm text-black">
         Kasir wajib membuka shift sebelum melakukan transaksi penjualan.
         <a href="{{ route('kasir.shift.index') }}" class="ml-2 underline font-medium">Buka Shift Sekarang &rarr;</a>
     </div>
