@@ -540,7 +540,7 @@ CREATE TABLE `shift` (
 
 INSERT INTO `shift` (`id`, `kasir_id`, `waktu_buka`, `waktu_tutup`, `modal_awal`, `uang_fisik`, `selisih`, `terkunci`, `catatan_klarifikasi`) VALUES
 (1, 2, '2026-12-05 07:00:00', '2026-12-05 14:00:00', 200000.00, 308050.00, -5000.00, 1, 'Catatan laci: \"ambil Rp5.000\" tanpa waktu, tujuan, dan persetujuan pemilik'),
-(2, 2, '2026-12-06 07:00:00', NULL, 150000.00, NULL, NULL, 0, NULL);
+(2, 2, '2026-12-06 07:00:00', '2026-12-06 14:00:00', 150000.00, 284200.00, 0.00, 1, NULL);
 
 -- --------------------------------------------------------
 
