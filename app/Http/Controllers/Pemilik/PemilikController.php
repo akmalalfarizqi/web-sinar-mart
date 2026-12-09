@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Pemilik;
 
 use App\Http\Controllers\Controller;
 use App\Models\Barang;
+use App\Models\DetailPenerimaan;
 use App\Models\DetailTransaksi;
 use App\Models\JejakPerubahan;
 use App\Models\Penerimaan;
@@ -61,7 +62,18 @@ class PemilikController extends Controller
         $penerimaan = Penerimaan::with(['pemasok', 'details.barang', 'pembuat'])
             ->orderByDesc('id')
             ->get();
-        return view('pemilik.verifikasi', compact('penerimaan'));
+
+        $returPemasok = DetailPenerimaan::with(['penerimaan.pemasok', 'barang'])
+            ->where('jumlah_rusak', '>', 0)
+            ->orderByDesc('id')
+            ->get();
+
+        $stokMenipis = Barang::whereColumn('stok', '<=', 'stok_minimum')
+            ->where('aktif', 1)
+            ->orderBy('stok')
+            ->get();
+
+        return view('pemilik.verifikasi', compact('penerimaan', 'returPemasok', 'stokMenipis'));
     }
 
     public function verifikasiProses(Request $request, $id)
@@ -70,7 +82,7 @@ class PemilikController extends Controller
         DB::statement('CALL sp_verifikasi_penerimaan(?, ?, ?)', [$id, Auth::id(), $setuju]);
 
         $pesan = $setuju === 1
-            ? 'Penerimaan disetujui. Stok jual bertambah sebesar jumlah baik dan tercatat di jejak.'
+            ? 'Penerimaan disetujui. Stok jual bertambah sebesar jumlah baik, barang rusak masuk daftar retur pemasok, dan kebutuhan pengadaan diperbarui.'
             : 'Penerimaan ditolak.';
 
         return redirect()->route('pemilik.verifikasi.index')->with('sukses', $pesan);
