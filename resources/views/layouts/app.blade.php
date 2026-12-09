@@ -82,13 +82,13 @@
 
     <main class="flex-1 p-6 bg-white min-w-0">
         @if(session('sukses'))
-            <div class="mb-4 border border-emerald-600 rounded-md bg-emerald-50 px-4 py-2.5 text-sm text-black">
+            <div class="mb-4 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
                 {{ session('sukses') }}
             </div>
         @endif
 
         @if(session('galat'))
-            <div class="mb-4 border border-red-600 rounded-md bg-red-600 px-4 py-2.5 text-sm text-white">
+            <div class="mb-4 rounded-md bg-red-600 px-4 py-2.5 text-sm text-white">
                 {{ session('galat') }}
             </div>
         @endif
